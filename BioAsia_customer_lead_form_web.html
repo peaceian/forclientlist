@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIOASIA TAIWAN 2026｜客戶需求資料表</title>
+  <style>
+    :root{
+      --bg:#f4f8fb;--card:#fff;--text:#24313f;--muted:#6f7f8f;
+      --primary:#1d7f8c;--primary-dark:#145e68;--soft:#e7f5f7;
+      --line:#d9e6ec;--warn:#fff4df;--warn-text:#8a5a00;
+      --shadow:0 12px 30px rgba(21,71,91,.1);--radius:18px;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;background:radial-gradient(circle at top left,#e3f5f7 0,transparent 32%),var(--bg);color:var(--text);line-height:1.65}
+    header{position:sticky;top:0;z-index:1000;background:rgba(244,248,251,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-weight:800;color:var(--primary-dark);letter-spacing:.02em}
+    .nav-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    button,.ghost-btn{border:0;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;background:var(--primary);color:#fff;box-shadow:0 8px 18px rgba(29,127,140,.2)}
+    button:hover{background:var(--primary-dark)}
+    .ghost-btn{background:#fff;color:var(--primary-dark);border:1px solid var(--line);box-shadow:none}
+    .menu-toggle{display:none;width:auto;background:var(--primary-dark)}
+    main{max-width:1180px;margin:auto;padding:28px 18px 60px}
+    .hero{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(232,247,249,.96));border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow);margin-bottom:22px;position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;right:-50px;top:-40px;width:190px;height:190px;border-radius:50%;background:rgba(29,127,140,.08)}
+    .eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--primary);text-transform:uppercase}
+    h1{margin:5px 0 8px;font-size:clamp(27px,4vw,43px);color:var(--primary-dark);line-height:1.18}
+    .subtitle{margin:0;color:var(--muted);max-width:860px}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+    .card h2{margin:0 0 14px;color:var(--primary-dark);font-size:22px}
+    .section-note{color:var(--muted);margin:-6px 0 14px;font-size:14px}
+    .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+    label.field-label{display:block;font-weight:700;margin-bottom:6px;color:#355062}
+    input[type=text],input[type=email],input[type=tel],input[type=date],textarea,select{width:100%;border:1px solid var(--line);background:#fbfdfe;border-radius:12px;padding:11px 12px;font-size:15px;outline:none}
+    textarea{min-height:120px;resize:vertical}
+    input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(29,127,140,.1)}
+    .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+    .chip{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:#fbfdfe;cursor:pointer;user-select:none}
+    .chip input{accent-color:var(--primary)}.chip:hover{border-color:var(--primary);background:var(--soft)}
+    .question-box{background:var(--soft);border-left:5px solid var(--primary);padding:13px 15px;border-radius:14px;margin-bottom:14px;color:#264f58;font-weight:700}
+    .sticky-panel{position:sticky;top:82px}
+    .output{white-space:pre-wrap;background:#fbfdfe;border:1px dashed #b9d4dc;border-radius:14px;padding:14px;min-height:330px;font-size:14px}
+    .task-list{display:grid;gap:8px;margin-top:12px}.task{display:flex;gap:8px;align-items:flex-start;background:#fbfdfe;border:1px solid var(--line);padding:10px;border-radius:12px}
+    .badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;background:var(--warn);color:var(--warn-text);font-size:12px;font-weight:700}
+    .footer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.small{color:var(--muted);font-size:13px}
+    .other-row{margin-top:12px}.consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:12px;background:#fbfdfe;border:1px solid var(--line);border-radius:12px}
+    @media(max-width:920px){.grid{grid-template-columns:1fr}.sticky-panel{position:static}.form-row{grid-template-columns:1fr}}
+    @media(max-width:768px){
+      .nav{padding:10px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.brand{font-size:16px;line-height:1.25}
+      .menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:112px;padding:9px 12px;font-size:14px;white-space:nowrap}
+      .nav-actions{grid-column:1/-1;display:none!important;width:100%;padding:8px 0 2px;gap:8px}.nav-actions.is-open{display:grid!important;grid-template-columns:1fr 1fr}
+      .nav-actions button,.nav-actions .ghost-btn{width:100%;padding:10px 12px;font-size:14px}.chips{grid-template-columns:1fr 1fr}main{padding-top:18px}
+    }
+    @media(max-width:430px){.nav-actions.is-open{grid-template-columns:1fr}.chips{grid-template-columns:1fr}}
+    @media print{header,.nav-actions,.menu-toggle,.footer-actions,button,.ghost-btn{display:none!important}body{background:#fff}.grid{display:block}.card,.hero{box-shadow:none;break-inside:avoid}.sticky-panel{position:static}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">BIOASIA 客戶需求資料表</div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navActions" onclick="toggleMobileMenu()">☰ 功能選單</button>
+    <div class="nav-actions" id="navActions">
+      <button onclick="generateReport()">產生拜訪紀錄</button>
+      <button class="ghost-btn" onclick="copyReport()">複製紀錄</button>
+      <button class="ghost-btn" onclick="window.print()">列印 / 另存 PDF</button>
+      <button class="ghost-btn" onclick="resetForm()">清空</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">BIOASIA TAIWAN 2026</div>
+    <h1>Customer Information & Inquiry Form</h1>
+    <p class="subtitle">客戶需求資料表｜感謝您蒞臨本公司攤位。請協助填寫以下資訊，我們將盡快與您聯繫。</p>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2>1. Contact Information / 基本資料</h2>
+        <div class="form-row">
+          <div><label class="field-label">Company / 公司</label><input id="company" type="text" placeholder="公司名稱"></div>
+          <div><label class="field-label">Name / 姓名</label><input id="name" type="text" placeholder="聯絡人姓名"></div>
+          <div><label class="field-label">Title / 職稱</label><input id="title" type="text" placeholder="職稱"></div>
+          <div><label class="field-label">Department / 部門</label><input id="department" type="text" placeholder="部門"></div>
+          <div><label class="field-label">Country / 國家</label><input id="country" type="text" placeholder="國家 / 地區"></div>
+          <div><label class="field-label">Date / 日期</label><input id="date" type="date"></div>
+          <div><label class="field-label">Email</label><input id="email" type="email" placeholder="name@example.com"></div>
+          <div><label class="field-label">Phone / 電話</label><input id="phone" type="tel" placeholder="電話 / 分機"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Your Business / 公司類型</h2>
+        <p class="section-note">可複選</p>
+        <div class="chips" data-group="business">
+          <label class="chip"><input type="checkbox" value="Pharmaceutical 製藥">Pharmaceutical 製藥</label>
+          <label class="chip"><input type="checkbox" value="CDMO / CMO">CDMO / CMO</label>
+          <label class="chip"><input type="checkbox" value="Medical Device 醫療器材">Medical Device 醫療器材</label>
+          <label class="chip"><input type="checkbox" value="Aesthetic Medicine 醫美">Aesthetic Medicine 醫美</label>
+          <label class="chip"><input type="checkbox" value="Cell Therapy 細胞治療">Cell Therapy 細胞治療</label>
+          <label class="chip"><input type="checkbox" value="Regenerative Medicine 再生醫學">Regenerative Medicine 再生醫學</label>
+          <label class="chip"><input type="checkbox" value="University / Research 學研單位">University / Research 學研單位</label>
+          <label class="chip"><input type="checkbox" value="Distributor 經銷商">Distributor 經銷商</label>
+        </div>
+        <div class="other-row"><input id="businessOther" type="text" placeholder="Other / 其他公司類型"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Products of Interest / 感興趣產品</h2>
+        <p class="section-note">可複選</p>
+        <div class="chips" data-group="products">
+          <label class="chip"><input type="checkbox" value="Pharmaceutical Excipients 藥用賦形劑">Pharmaceutical Excipients 藥用賦形劑</label>
+          <label class="chip"><input type="checkbox" value="Biomaterials 生醫材料（PLGA / PLA / PCL / PDO / HA / β-TCP）">Biomaterials 生醫材料</label>
+          <label class="chip"><input type="checkbox" value="Cell Culture Media 細胞培養基">Cell Culture Media 細胞培養基</label>
+          <label class="chip"><input type="checkbox" value="Injectable Oils 注射級油品">Injectable Oils 注射級油品</label>
+          <label class="chip"><input type="checkbox" value="Pharmaceutical Solvents 藥用溶劑">Pharmaceutical Solvents 藥用溶劑</label>
+        </div>
+        <div class="other-row"><input id="productsOther" type="text" placeholder="Other / 其他感興趣產品"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. What do you need? / 您的需求</h2>
+        <div class="question-box">請勾選客戶希望取得的資料、服務或合作方式。</div>
+        <div class="chips" data-group="needs">
+          <label class="chip"><input type="checkbox" value="Sample 樣品">Sample 樣品</label>
+          <label class="chip"><input type="checkbox" value="Quotation 報價">Quotation 報價</label>
+          <label class="chip"><input type="checkbox" value="Technical Documents 技術文件">Technical Documents 技術文件</label>
+          <label class="chip"><input type="checkbox" value="Regulatory Documents 法規文件（DMF / ISO / GMP / COA / SDS）">Regulatory Documents 法規文件</label>
+          <label class="chip"><input type="checkbox" value="Technical Discussion 技術討論">Technical Discussion 技術討論</label>
+          <label class="chip"><input type="checkbox" value="Joint Development 共同開發">Joint Development 共同開發</label>
+        </div>
+        <div class="other-row"><input id="needsOther" type="text" placeholder="Other / 其他需求"></div>
+      </section>
+
+      <section class="card">
+        <h2>5. Expected Timeline / 預計導入時間</h2>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="timeline" value="Within 1 Month 一個月內">Within 1 Month 一個月內</label>
+          <label class="chip"><input type="radio" name="timeline" value="1–3 Months 1–3 個月">1–3 Months 1–3 個月</label>
+          <label class="chip"><input type="radio" name="timeline" value="3–6 Months 3–6 個月">3–6 Months 3–6 個月</label>
+          <label class="chip"><input type="radio" name="timeline" value="Within 1 Year 一年內">Within 1 Year 一年內</label>
+          <label class="chip"><input type="radio" name="timeline" value="Planning Stage 規劃階段">Planning Stage 規劃階段</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>6. Project / Inquiry Details</h2>
+        <p class="section-note">Please describe your application, product, or project.／請描述應用、產品或專案內容。</p>
+        <textarea id="projectDetails" placeholder="例如：應用劑型、產品規格、目前開發階段、技術痛點、目標市場、預估用量或其他需求"></textarea>
+      </section>
+
+      <section class="card">
+        <h2>7. Preferred Follow-up / 希望後續聯繫方式</h2>
+        <div class="chips" data-group="followup">
+          <label class="chip"><input type="checkbox" value="Email">Email</label>
+          <label class="chip"><input type="checkbox" value="Online Meeting 線上會議">Online Meeting 線上會議</label>
+          <label class="chip"><input type="checkbox" value="On-site Visit 現場拜訪">On-site Visit 現場拜訪</label>
+          <label class="chip"><input type="checkbox" value="Phone Call 電話聯繫">Phone Call 電話聯繫</label>
+        </div>
+        <label class="consent"><input id="consent" type="checkbox"><span>客戶同意由 YESTOP Applied Materials Co., Ltd. 依上述資料進行後續聯繫。</span></label>
+      </section>
+    </div>
+
+    <aside class="sticky-panel">
+      <section class="card">
+        <h2>拜訪紀錄</h2>
+        <div class="output" id="reportOutput">填寫左側表單後，點選「產生拜訪紀錄」。</div>
+        <div class="footer-actions">
+          <button onclick="generateReport()">重新產生</button>
+          <button class="ghost-btn" onclick="copyReport()">複製</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>追蹤清單 <span class="badge">自動產生</span></h2>
+        <div id="taskList" class="task-list"><p class="small">尚未產生追蹤項目。</p></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+  document.getElementById('date').valueAsDate = new Date();
+  function toggleMobileMenu(){const menu=document.getElementById('navActions');const btn=document.querySelector('.menu-toggle');const open=menu.classList.toggle('is-open');btn.setAttribute('aria-expanded',open?'true':'false');btn.textContent=open?'× 收合選單':'☰ 功能選單'}
+  window.addEventListener('resize',()=>{if(window.innerWidth>768){const menu=document.getElementById('navActions');const btn=document.querySelector('.menu-toggle');menu.classList.remove('is-open');btn.setAttribute('aria-expanded','false');btn.textContent='☰ 功能選單'}});
+  const val=id=>{const e=document.getElementById(id);return e&&e.value.trim()?e.value.trim():'未填寫'};
+  const checked=group=>Array.from(document.querySelectorAll('[data-group="'+group+'"] input:checked')).map(e=>e.value);
+  const radio=name=>{const e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:'未確認'};
+  function combine(arr,other){const a=[...arr];if(other&&other!=='未填寫')a.push(other);return a.length?a.join('、'):'未確認'}
+  function buildTasks(d){const t=[];
+    if(d.needs.includes('Sample 樣品'))t.push('確認樣品品項、規格、數量、收件資訊與寄送方式。');
+    if(d.needs.includes('Quotation 報價'))t.push('確認需求量、包裝規格、MOQ、交期與報價條件。');
+    if(d.needs.includes('Technical Documents 技術文件'))t.push('整理並寄送 TDS、Specification、應用資料或其他技術文件。');
+    if(d.needs.some(x=>x.startsWith('Regulatory Documents')))t.push('確認並提供可揭露的 DMF、ISO、GMP、COA、SDS 或其他法規文件。');
+    if(d.needs.includes('Technical Discussion 技術討論'))t.push('整理客戶專案與技術問題，安排主管、技術人員或原廠進行討論。');
+    if(d.needs.includes('Joint Development 共同開發'))t.push('確認共同開發範圍、雙方窗口、保密需求與下一次技術會議。');
+    if(d.followup.includes('Email'))t.push('以 Email 寄送會後摘要與相關資料。');
+    if(d.followup.includes('Online Meeting 線上會議'))t.push('與客戶確認可開會時段並寄送線上會議邀請。');
+    if(d.followup.includes('On-site Visit 現場拜訪'))t.push('安排現場拜訪日期、地點與參與人員。');
+    if(d.followup.includes('Phone Call 電話聯繫'))t.push('安排電話追蹤並準備重點問題。');
+    if(d.timeline.includes('Within 1 Month'))t.unshift('高優先：客戶預計一個月內導入，建議 1–2 個工作日內完成首次追蹤。');
+    if(!t.length)t.push('確認客戶最優先需求，並排定首次追蹤時間。');return [...new Set(t)]}
+  function generateReport(){
+    const d={company:val('company'),name:val('name'),title:val('title'),department:val('department'),country:val('country'),date:val('date'),email:val('email'),phone:val('phone'),business:combine(checked('business'),val('businessOther')),products:combine(checked('products'),val('productsOther')),needs:checked('needs'),needsText:combine(checked('needs'),val('needsOther')),timeline:radio('timeline'),details:val('projectDetails'),followup:checked('followup'),followupText:combine(checked('followup'),''),consent:document.getElementById('consent').checked?'是':'未勾選'};
+    const tasks=buildTasks(d);
+    const report=`【BIOASIA TAIWAN 2026 客戶拜訪紀錄】\n\n日期：${d.date}\n公司：${d.company}\n聯絡人：${d.name}\n職稱／部門：${d.title}／${d.department}\n國家：${d.country}\nEmail：${d.email}\nPhone：${d.phone}\n\n一、公司類型\n${d.business}\n\n二、感興趣產品\n${d.products}\n\n三、客戶需求\n${d.needsText}\n\n四、預計導入時間\n${d.timeline}\n\n五、專案／詢問內容\n${d.details}\n\n六、希望後續聯繫方式\n${d.followupText}\n\n七、聯繫同意\n${d.consent}\n\n八、後續追蹤清單\n${tasks.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\nYESTOP Applied Materials Co., Ltd.`;
+    document.getElementById('reportOutput').textContent=report;
+    document.getElementById('taskList').innerHTML=tasks.map(x=>`<label class="task"><input type="checkbox"><span>${x}</span></label>`).join('');
+  }
+  async function copyReport(){const text=document.getElementById('reportOutput').textContent;try{await navigator.clipboard.writeText(text);alert('已複製拜訪紀錄')}catch(e){alert('瀏覽器不支援自動複製，請手動選取文字複製。')}}
+  function resetForm(){if(!confirm('確定要清空目前填寫內容？'))return;document.querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea').forEach(e=>e.value='');document.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(e=>e.checked=false);document.getElementById('date').valueAsDate=new Date();document.getElementById('reportOutput').textContent='填寫左側表單後，點選「產生拜訪紀錄」。';document.getElementById('taskList').innerHTML='<p class="small">尚未產生追蹤項目。</p>'}
+</script>
+</body>
+</html>
